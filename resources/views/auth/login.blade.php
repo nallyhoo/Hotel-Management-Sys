@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,19 +18,27 @@
                         "background-light": "#f8f7f5",
                         "background-dark": "#221910",
                         "surface-light": "#ffffff",
-                        "surface-dark": "#2d241b",
-                        "text-main": "#1a1a1a",
-                        "text-sub": "#8c8c8c",
+                        "surface-dark": "#2f241a",
+                        "text-main": "#1c140d",
+                        "text-sub": "#9c7349",
+                        "text-light": "#f8f7f5",
                     },
                     fontFamily: {
                         "display": ["Manrope", "sans-serif"]
                     },
-                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
                 },
             },
         }
     </script>
 </head>
+
 <body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col text-text-main dark:text-text-light">
     <div class="flex flex-1 w-full h-screen overflow-hidden">
         <!-- Left Side - Image/Branding -->
@@ -72,11 +81,21 @@
                 <!-- Form -->
                 <form class="flex flex-col gap-5" method="POST" action="{{ route('login') }}">
                     @csrf
-                    <!-- Username Field -->
-                    <x-input type="text" name="username" placeholder="Enter your username" icon="person" required autofocus />
+                    <!-- Email Field -->
+                    <div class="flex flex-col gap-1">
+                        <x-input type="email" name="email" value="{{ old('email') }}" placeholder="Enter your email" icon="mail" required autofocus />
+                        @error('email')
+                        <p class="text-xs text-red-500 font-medium">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     <!-- Password Field -->
-                    <x-input type="password" name="password" placeholder="••••••••" icon="lock" required />
+                    <div class="flex flex-col gap-1">
+                        <x-input type="password" name="password" placeholder="••••••••" icon="lock" required />
+                        @error('password')
+                        <p class="text-xs text-red-500 font-medium">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     <!-- Actions Row -->
                     <div class="flex items-center justify-between">
@@ -103,4 +122,5 @@
         </div>
     </div>
 </body>
+
 </html>

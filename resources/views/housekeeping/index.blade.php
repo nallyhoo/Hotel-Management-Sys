@@ -3,7 +3,12 @@
 @section('title', 'Housekeeping')
 
 @section('content')
-<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<div class="max-w-7xl mx-auto flex flex-col gap-8" x-data="{ 
+    activeFilter: 'all',
+    matches(status) {
+        return this.activeFilter === 'all' || this.activeFilter === status;
+    }
+}">
     <div class="flex justify-between items-center">
         <div>
             <h1 class="text-3xl font-bold text-text-main dark:text-text-light">Housekeeping</h1>
@@ -20,177 +25,125 @@
             </x-button>
         </div>
     </div>
-    <div class="flex items-center gap-2">
-        <x-button variant="primary" class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+        <button
+            @click="activeFilter = 'all'"
+            :class="activeFilter === 'all' ? 'bg-primary text-white' : 'bg-white dark:bg-surface-dark text-text-sub'"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-sm">
             <span class="material-symbols-outlined text-lg">hotel</span>
-            All Rooms
-        </x-button>
-        <x-button variant="secondary" class="flex items-center gap-2">
+            All
+        </button>
+        <button
+            @click="activeFilter = 'dirty'"
+            :class="activeFilter === 'dirty' ? 'bg-red-500 text-white' : 'bg-white dark:bg-surface-dark text-text-sub'"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-sm">
             <span class="material-symbols-outlined text-lg">priority_high</span>
-            Dirty (5)
-        </x-button>
-        <x-button variant="secondary" class="flex items-center gap-2">
+            Dirty
+        </button>
+        <button
+            @click="activeFilter = 'in-progress'"
+            :class="activeFilter === 'in-progress' ? 'bg-blue-500 text-white' : 'bg-white dark:bg-surface-dark text-text-sub'"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-sm">
             <span class="material-symbols-outlined text-lg">autorenew</span>
-            In Progress (3)
-        </x-button>
-        <x-button variant="secondary" class="flex items-center gap-2">
+            Progress
+        </button>
+        <button
+            @click="activeFilter = 'clean'"
+            :class="activeFilter === 'clean' ? 'bg-green-500 text-white' : 'bg-white dark:bg-surface-dark text-text-sub'"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-sm">
             <span class="material-symbols-outlined text-lg">check</span>
-            Clean (12)
-        </x-button>
-        <x-button variant="secondary" class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-lg">build</span>
-            Maintenance (2)
-        </x-button>
+            Clean
+        </button>
     </div>
-    <x-card class="overflow-hidden">
-        <table class="min-w-full divide-y divide-stone-100 dark:divide-stone-800">
-            <thead class="bg-stone-50 dark:bg-stone-800/50">
+    <x-card class="overflow-hidden border-none shadow-xl">
+        <table class="min-w-full divide-y divide-stone-50 dark:divide-stone-800">
+            <thead class="bg-stone-50/50 dark:bg-stone-800/30">
                 <tr>
-                    <th class="px-6 py-4 text-left text-xs font-semibold text-text-sub uppercase tracking-wider">Room Info</th>
-                    <th class="px-6 py-4 text-left text-xs font-semibold text-text-sub uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-4 text-left text-xs font-semibold text-text-sub uppercase tracking-wider">Priority</th>
-                    <th class="px-6 py-4 text-left text-xs font-semibold text-text-sub uppercase tracking-wider">Assigned Staff</th>
-                    <th class="px-6 py-4 text-right text-xs font-semibold text-text-sub uppercase tracking-wider">Actions</th>
+                    <th class="px-6 py-4 text-left text-[11px] font-black text-text-sub uppercase tracking-[0.2em]">Room Info</th>
+                    <th class="px-6 py-4 text-left text-[11px] font-black text-text-sub uppercase tracking-[0.2em]">Status</th>
+                    <th class="px-6 py-4 text-left text-[11px] font-black text-text-sub uppercase tracking-[0.2em]">Priority</th>
+                    <th class="px-6 py-4 text-left text-[11px] font-black text-text-sub uppercase tracking-[0.2em]">Assignment</th>
+                    <th class="px-6 py-4 text-right text-[11px] font-black text-text-sub uppercase tracking-[0.2em]">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
-                <tr>
+                <tr x-show="matches('dirty')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20">
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="font-bold text-text-main dark:text-text-light">304</div>
-                        <div class="text-sm text-text-sub">Deluxe Suite</div>
+                        <div class="font-bold text-text-main dark:text-text-light text-base">304</div>
+                        <div class="text-[10px] font-black text-text-sub uppercase tracking-tighter">Deluxe Suite</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full">
-                            <span class="size-2 bg-red-500 rounded-full"></span>
+                        <span class="inline-flex items-center gap-1.5 bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg">
+                            <span class="size-1.5 bg-red-500 rounded-full animate-pulse"></span>
                             Dirty
                         </span>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="font-bold text-red-500">! High</span>
-                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-red-500 font-black text-xs uppercase italic">! High</td>
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="flex items-center gap-3">
-                            <div class="size-8 rounded-full bg-stone-100 dark:bg-stone-700 flex items-center justify-center text-text-sub">
-                                <img src="https://i.pravatar.cc/32?u=sarah" alt="Sarah J." class="rounded-full">
+                            <div class="size-9 rounded-xl overflow-hidden shadow-sm">
+                                <img src="https://i.pravatar.cc/150?u=sarah" class="size-full object-cover">
                             </div>
                             <div>
-                                <div class="font-bold text-text-main dark:text-text-light">Sarah J.</div>
-                                <div class="text-xs text-text-sub">Housekeeping</div>
+                                <div class="font-bold text-text-main dark:text-text-light text-sm">Sarah J.</div>
+                                <div class="text-[10px] text-text-sub font-black uppercase">Staff</div>
                             </div>
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <x-button variant="icon">
-                            <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </x-button>
+                        <button class="size-9 rounded-xl hover:bg-primary/10 text-text-sub hover:text-primary transition-all flex items-center justify-center ml-auto">
+                            <span class="material-symbols-outlined text-xl">more_horiz</span>
+                        </button>
                     </td>
                 </tr>
-                <tr>
+                <tr x-show="matches('in-progress')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20">
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="font-bold text-text-main dark:text-text-light">305</div>
-                        <div class="text-sm text-text-sub">Standard King</div>
+                        <div class="font-bold text-text-main dark:text-text-light text-base">305</div>
+                        <div class="text-[10px] font-black text-text-sub uppercase tracking-tighter">Standard King</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold px-2 py-1 rounded-full">
-                            <span class="material-symbols-outlined text-sm">autorenew</span>
+                        <span class="inline-flex items-center gap-1.5 bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg">
+                            <span class="material-symbols-outlined text-xs animate-spin-slow">autorenew</span>
                             In Progress
                         </span>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="text-text-sub">Normal</span>
-                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-text-sub font-black text-xs uppercase tracking-tighter">Normal</td>
                     <td class="px-6 py-4 whitespace-nowrap">
                         <div class="flex items-center gap-3">
-                            <div class="size-8 rounded-full bg-stone-100 dark:bg-stone-700 flex items-center justify-center text-text-sub">
-                                <img src="https://i.pravatar.cc/32?u=mike" alt="Mike R." class="rounded-full">
+                            <div class="size-9 rounded-xl overflow-hidden shadow-sm">
+                                <img src="https://i.pravatar.cc/150?u=mike" class="size-full object-cover">
                             </div>
                             <div>
-                                <div class="font-bold text-text-main dark:text-text-light">Mike R.</div>
-                                <div class="text-xs text-text-sub">Housekeeping</div>
+                                <div class="font-bold text-text-main dark:text-text-light text-sm">Mike R.</div>
+                                <div class="text-[10px] text-text-sub font-black uppercase">Staff</div>
                             </div>
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <x-button variant="icon">
-                            <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </x-button>
+                        <button class="size-9 rounded-xl hover:bg-primary/10 text-text-sub hover:text-primary transition-all flex items-center justify-center ml-auto">
+                            <span class="material-symbols-outlined text-xl">more_horiz</span>
+                        </button>
                     </td>
                 </tr>
-                <tr>
+                <tr x-show="matches('clean')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20">
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="font-bold text-text-main dark:text-text-light">306</div>
-                        <div class="text-sm text-text-sub">Standard Queen</div>
+                        <div class="font-bold text-text-main dark:text-text-light text-base">306</div>
+                        <div class="text-[10px] font-black text-text-sub uppercase tracking-tighter">Royal Queen</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full">
-                            <span class="material-symbols-outlined text-sm">check</span>
+                        <span class="inline-flex items-center gap-1.5 bg-green-100 dark:bg-green-500/10 text-green-600 dark:text-green-400 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg">
+                            <span class="material-symbols-outlined text-xs">check</span>
                             Clean
                         </span>
                     </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-text-sub font-black text-xs uppercase tracking-tighter">Normal</td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="text-text-sub">Low</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="text-text-sub italic">Unassigned</span>
+                        <span class="text-xs font-black text-text-sub uppercase italic tracking-widest opacity-50">Auto-Ready</span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <x-button variant="icon">
-                            <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </x-button>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="font-bold text-text-main dark:text-text-light">401</div>
-                        <div class="text-sm text-text-sub">Penthouse</div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full">
-                            <span class="size-2 bg-red-500 rounded-full"></span>
-                            Dirty
-                        </span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="font-bold text-red-500">! High</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <x-button variant="link">+ Assign</x-button>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <x-button variant="icon">
-                            <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </x-button>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="font-bold text-text-main dark:text-text-light">402</div>
-                        <div class="text-sm text-text-sub">Double</div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 bg-yellow-100 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 text-xs font-bold px-2 py-1 rounded-full">
-                            <span class="material-symbols-outlined text-sm">build</span>
-                            Maintenance
-                        </span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <span class="text-text-sub">Normal</span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="flex items-center gap-3">
-                            <div class="size-8 rounded-full bg-stone-100 dark:bg-stone-700 flex items-center justify-center text-text-sub">
-                                <img src="https://i.pravatar.cc/32?u=alex" alt="Alex T." class="rounded-full">
-                            </div>
-                            <div>
-                                <div class="font-bold text-text-main dark:text-text-light">Alex T.</div>
-                                <div class="text-xs text-text-sub">Technician</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <x-button variant="icon">
-                            <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </x-button>
+                        <button class="size-9 rounded-xl hover:bg-primary/10 text-text-sub hover:text-primary transition-all flex items-center justify-center ml-auto">
+                            <span class="material-symbols-outlined text-xl">more_horiz</span>
+                        </button>
                     </td>
                 </tr>
             </tbody>

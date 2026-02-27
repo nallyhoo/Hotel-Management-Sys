@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +9,42 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#f27f0d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2f241a",
+                        "text-main": "#1c140d",
+                        "text-sub": "#9c7349",
+                        "text-light": "#f8f7f5",
+                    },
+                    fontFamily: {
+                        display: ["Manrope", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
+
 <body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-text-light antialiased min-h-screen flex overflow-hidden">
     <!-- Sidebar -->
     <aside class="w-64 bg-surface-light dark:bg-surface-dark border-r border-stone-200 dark:border-stone-800 flex flex-col justify-between shrink-0 h-screen transition-all duration-300">
         <div class="flex flex-col h-full">
             <!-- Logo Section -->
             <a href="{{ route('dashboard') }}" class="p-6 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-white">hotel</span>
-                </div>
+                <div class="w-10 h-10 rounded-full bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBipFPD0WZ7w_ZJoBhwdcIXR4pjc_89agCwL5OW9WdFoZZWsYQk6GYnqToZjTPxD0O0MOjyUHp26CC8aJC8BC04LZErGf1p3-ltd9cESJouYjYaVFIme5vLNhKiMRJ3xi685D5r0V4YY-J8R2KgHiF-HxSv8CNYYo6rJ_x-ySCz9kzOBzHYgdbleL7O3MEv2sQbLAzqcsVNycWf30AguSVaDLNYZvcXcGgPYBJldGXFfyaqahF7YN4q9MtmgQB6qIt-crwvGa3RLWI');"></div>
                 <div class="flex flex-col">
-                    <h1 class="text-base font-bold leading-tight text-text-main dark:text-text-light">{{ config('app.name', 'Laravel') }}</h1>
+                    <h1 class="text-base font-bold leading-tight text-text-main dark:text-text-light">Grand Hotel</h1>
                     <p class="text-xs font-medium text-text-sub">Admin Panel</p>
                 </div>
             </a>
@@ -114,12 +137,10 @@
                     <div class="w-px h-6 bg-stone-300 dark:bg-stone-700"></div>
                     <div class="flex items-center gap-3 cursor-pointer group">
                         <div class="text-right hidden sm:block">
-                            <p class="text-sm font-bold text-text-main dark:text-text-light group-hover:text-primary transition-colors">Admin User</p>
+                            <p class="text-sm font-bold text-text-main dark:text-text-light group-hover:text-primary transition-colors">Alex Morgan</p>
                             <p class="text-xs text-text-sub">Administrator</p>
                         </div>
-                        <div class="w-9 h-9 rounded-full bg-surface-dark flex items-center justify-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all">
-                            <span class="material-symbols-outlined text-white">person</span>
-                        </div>
+                        <div class="w-9 h-9 rounded-full bg-cover bg-center ring-2 ring-transparent group-hover:ring-primary/20 transition-all" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6kAI_8tZiaXPoNar45bW5h8zzIHiTINPcYaZmdxmPH7w2CEO_Kq8WrIleT9WZpwVJazKCgM-WDr5rCUU0zFsKtvEJ1-Q5W_E1YF3747XUnIAOs4IV4YSTvrhkG5NK-QHztztj2_iZmdxp0e90goHRsmoSS8cRp5CID6oqhmRUCOXBkEBp8MoIPXym3qH3uQAYY70mjqgEdTHmv99VZ_9S3UOTl3h73T6sGEXGeawzIaOzuj9vUhAeg78X0TdkgOuDAOYLXtny5tQ');"></div>
                     </div>
                 </div>
             </div>
@@ -127,13 +148,14 @@
         <!-- Dashboard Content Scrollable Area -->
         <main class="flex-1 overflow-y-auto p-8">
             @if (session('success'))
-                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-                    <strong class="font-bold">Success!</strong>
-                    <span class="block sm:inline">{{ session('success') }}</span>
-                </div>
+            <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                <strong class="font-bold">Success!</strong>
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
             @endif
             @yield('content')
         </main>
     </div>
 </body>
+
 </html>

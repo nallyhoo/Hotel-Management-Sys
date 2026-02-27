@@ -16,11 +16,14 @@ Route::get('/', function () {
 
 Route::get('/login', function () {
     return view('auth.login');
-})->name('login');
+})->name('login')->middleware('guest');
+
+Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login']);
+Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->name('dashboard');
+})->name('dashboard')->middleware('auth');
 
 Route::controller(BookingController::class)->group(function () {
     Route::get('/bookings', 'index')->name('bookings.index');
@@ -52,8 +55,8 @@ Route::controller(StaffController::class)->group(function () {
     Route::get('/staff', 'index')->name('staff.index');
     Route::get('/staff/create', 'create')->name('staff.create');
     Route::post('/staff', 'store')->name('staff.store');
-    Route::get('/staff/{user}', 'show')->name('staff.show');
     Route::get('/staff/roster', 'roster')->name('staff.roster');
+    Route::get('/staff/{user}', 'show')->name('staff.show');
 });
 
 Route::controller(PayrollController::class)->group(function () {

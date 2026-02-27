@@ -13,7 +13,8 @@ class StaffController extends Controller
      */
     public function index()
     {
-        return view('staff.index');
+        $users = User::all();
+        return view('staff.index', compact('users'));
     }
 
     /**
