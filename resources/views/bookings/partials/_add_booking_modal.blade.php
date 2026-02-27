@@ -48,26 +48,47 @@
 
                 <!-- Step 1: Guest Info -->
                 <div x-show="step === 1" class="px-8 pb-8">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        <div>
-                            <label for="first_name" class="block text-sm font-bold text-text-main dark:text-text-light">First Name</label>
-                            <input x-model="guest.firstName" type="text" name="first_name" id="first_name" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="e.g. John">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="sm:col-span-1">
+                            <label class="block text-sm font-bold text-text-main dark:text-text-light">Guest Photo</label>
+                            <div class="mt-1 flex items-center">
+                                <span class="inline-block h-24 w-24 rounded-full overflow-hidden bg-stone-100 dark:bg-stone-800">
+                                    <template x-if="guest.photoPreview">
+                                        <img :src="guest.photoPreview" alt="Guest photo" class="h-full w-full object-cover">
+                                    </template>
+                                    <template x-if="!guest.photoPreview">
+                                        <svg class="h-full w-full text-stone-300 dark:text-stone-600" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M24 20.993V24H0v-2.993A14.977 14.977 0 0012.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                        </svg>
+                                    </template>
+                                </span>
+                                <label for="photo" class="ml-5 bg-surface-light dark:bg-surface-dark py-2.5 px-4 border border-stone-200 dark:border-stone-700 rounded-lg text-sm font-bold text-text-main dark:text-text-light hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer">
+                                    <span>Upload Photo</span>
+                                    <input id="photo" name="photo" type="file" class="sr-only" @change="guest.photo = $event.target.files[0]; guest.photoPreview = URL.createObjectURL($event.target.files[0])">
+                                </label>
+                            </div>
                         </div>
-                        <div>
-                            <label for="last_name" class="block text-sm font-bold text-text-main dark:text-text-light">Last Name</label>
-                            <input x-model="guest.lastName" type="text" name="last_name" id="last_name" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="e.g. Doe">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="email" class="block text-sm font-bold text-text-main dark:text-text-light">Email Address</label>
-                            <input x-model="guest.email" type="email" name="email" id="email" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="john.doe@example.com">
-                        </div>
-                        <div>
-                            <label for="phone_number" class="block text-sm font-bold text-text-main dark:text-text-light">Phone Number</label>
-                            <input x-model="guest.phone" type="text" name="phone_number" id="phone_number" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="+1 (555) 000-0000">
-                        </div>
-                        <div>
-                            <label for="passport_number" class="block text-sm font-bold text-text-main dark:text-text-light">ID / Passport Number</label>
-                            <input x-model="guest.idNumber" type="text" name="passport_number" id="passport_number" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="A12345678">
+                        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first_name" class="block text-sm font-bold text-text-main dark:text-text-light">First Name</label>
+                                <input x-model="guest.firstName" type="text" name="first_name" id="first_name" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="e.g. John">
+                            </div>
+                            <div>
+                                <label for="last_name" class="block text-sm font-bold text-text-main dark:text-text-light">Last Name</label>
+                                <input x-model="guest.lastName" type="text" name="last_name" id="last_name" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="e.g. Doe">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="email" class="block text-sm font-bold text-text-main dark:text-text-light">Email Address</label>
+                                <input x-model="guest.email" type="email" name="email" id="email" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="john.doe@example.com">
+                            </div>
+                            <div>
+                                <label for="phone_number" class="block text-sm font-bold text-text-main dark:text-text-light">Phone Number</label>
+                                <input x-model="guest.phone" type="text" name="phone_number" id="phone_number" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div>
+                                <label for="passport_number" class="block text-sm font-bold text-text-main dark:text-text-light">ID / Passport Number</label>
+                                <input x-model="guest.idNumber" type="text" name="passport_number" id="passport_number" class="mt-1 block w-full pl-3 pr-3 py-2.5 border-stone-200 rounded-lg leading-5 bg-surface-light dark:bg-surface-dark placeholder-text-sub focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent sm:text-sm shadow-sm" placeholder="A12345678">
+                            </div>
                         </div>
                     </div>
                      <div class="mt-8 flex justify-end gap-4">
@@ -280,7 +301,9 @@
                 lastName: '',
                 email: '',
                 phone: '',
-                idNumber: ''
+                idNumber: '',
+                photo: null,
+                photoPreview: null
             },
             booking: {
                 checkIn: '',

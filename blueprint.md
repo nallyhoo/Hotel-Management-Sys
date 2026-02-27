@@ -41,18 +41,31 @@
     *   Created a booking list page with search, filtering, and pagination.
 *   **Booking Detail Page:**
     *   Created a detailed view for a single booking.
+*   **Staff Directory Page:**
+    *   Created a staff directory page with a table of employees, search, and filtering.
+*   **Add Employee Modal:**
+    *   Implemented a three-step modal form for adding new employees.
+    *   The form is broken down into Personal Information, Professional Details, and Access & Security.
+    *   Used Alpine.js for the multi-step functionality.
+    *   Created the necessary backend logic (controller, migration, model update) to support this feature.
+*   **Staff Profile Page:**
+    *   Created a detailed profile page for individual staff members.
+    *   The page displays personal and professional information, performance metrics, shifts, and recent activity.
 
 ---
 
-## 3. Current Task: Create Booking Detail Page
+## 3. Current Task: Staff Profile Page
 
-**Plan:** Create a new page to display the details of a single booking.
+**Plan:** Create a new page to display the details of a single staff member.
 
 **Steps:**
-1.  **Create Booking Detail View:**
-    *   Create a new Blade file: `resources/views/booking-detail.blade.php`.
-    *   This view will extend the main layout and display booking information.
-2.  **Create Route:**
-    *   Modify `routes/web.php` to add a `/booking-detail` route that displays the new view.
-3.  **Inform User:**
-    *   Explain the changes and how to access the new booking detail page.
+1.  **Create Route and Controller Method:**
+    *   Add a `/staff/{user}` route to `routes/web.php`.
+    *   Create a `show` method in `StaffController` to handle the logic for displaying a user's profile.
+2.  **Create Seeder:**
+    *   Create a `UserSeeder` to generate a dummy user for development and testing.
+3.  **Create Profile View:**
+    *   Create a new Blade file: `resources/views/staff/show.blade.php`.
+    *   Implement the UI using Tailwind CSS to match the provided design.
+4.  **Update Blueprint:**
+    *   Update the `blueprint.md` file to reflect the new feature.

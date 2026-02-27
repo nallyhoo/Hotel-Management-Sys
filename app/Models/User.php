@@ -21,6 +21,19 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'gender',
+        'dob',
+        'phone',
+        'address',
+        'employee_id',
+        'joining_date',
+        'department',
+        'job_title',
+        'contract_type',
+        'salary',
+        'system_role',
+        'workspace_access',
+        'professional_email',
     ];
 
     /**
@@ -43,6 +56,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'workspace_access' => 'array',
         ];
     }
 }

@@ -3,7 +3,9 @@
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HousekeepingController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +24,7 @@ Route::controller(BookingController::class)->group(function () {
     Route::get('/bookings', 'index')->name('bookings.index');
     Route::get('/bookings/{booking}', 'show')->name('bookings.show');
     Route::get('/bookings/{booking}/check-in', 'checkin')->name('bookings.checkin');
+    Route::get('/bookings/{booking}/checkout', 'checkout')->name('bookings.checkout');
 });
 
 Route::controller(RoomController::class)->group(function () {
@@ -34,4 +37,15 @@ Route::controller(GuestController::class)->group(function () {
 
 Route::controller(HousekeepingController::class)->group(function () {
     Route::get('/housekeeping', 'index')->name('housekeeping.index');
+});
+
+Route::controller(ReportController::class)->group(function () {
+    Route::get('/reports', 'index')->name('reports.index');
+});
+
+Route::controller(StaffController::class)->group(function () {
+    Route::get('/staff', 'index')->name('staff.index');
+    Route::get('/staff/create', 'create')->name('staff.create');
+    Route::post('/staff', 'store')->name('staff.store');
+    Route::get('/staff/{user}', 'show')->name('staff.show');
 });

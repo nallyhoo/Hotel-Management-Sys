@@ -67,11 +67,11 @@
                     <span class="material-symbols-outlined">cleaning_services</span>
                     <span class="text-sm font-medium">Housekeeping</span>
                 </a>
-                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-sub hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-text-main dark:hover:text-text-light transition-colors" href="#">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('staff.index') ? 'bg-primary/10 text-primary font-bold' : 'text-text-sub hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-text-main dark:hover:text-text-light transition-colors' }}" href="{{ route('staff.index') }}">
                     <span class="material-symbols-outlined">badge</span>
                     <span class="text-sm font-medium">Staff</span>
                 </a>
-                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-sub hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-text-main dark:hover:text-text-light transition-colors" href="#">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg {{ request()->routeIs('reports.index') ? 'bg-primary/10 text-primary font-bold' : 'text-text-sub hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-text-main dark:hover:text-text-light transition-colors' }}" href="{{ route('reports.index') }}">
                     <span class="material-symbols-outlined">bar_chart</span>
                     <span class="text-sm font-medium">Reports</span>
                 </a>
