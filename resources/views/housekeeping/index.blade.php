@@ -10,39 +10,39 @@
             <p class="text-text-sub">Manage room cleaning schedules, status updates, and staff assignments.</p>
         </div>
         <div class="flex items-center gap-3">
-            <button class="flex items-center gap-2 bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-sm">
+            <x-button variant="secondary">
                 <span class="material-symbols-outlined text-lg">download</span>
                 Export Report
-            </button>
-            <button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/30">
+            </x-button>
+            <x-button>
                 <span class="material-symbols-outlined text-lg">add</span>
                 Assign Staff
-            </button>
+            </x-button>
         </div>
     </div>
     <div class="flex items-center gap-2">
-        <button class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-lg text-sm font-bold">
+        <x-button variant="primary" class="flex items-center gap-2">
             <span class="material-symbols-outlined text-lg">hotel</span>
             All Rooms
-        </button>
-        <button class="flex items-center gap-2 bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 px-4 py-2 rounded-lg text-sm font-bold">
+        </x-button>
+        <x-button variant="secondary" class="flex items-center gap-2">
             <span class="material-symbols-outlined text-lg">priority_high</span>
             Dirty (5)
-        </button>
-        <button class="flex items-center gap-2 bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 px-4 py-2 rounded-lg text-sm font-bold">
+        </x-button>
+        <x-button variant="secondary" class="flex items-center gap-2">
             <span class="material-symbols-outlined text-lg">autorenew</span>
             In Progress (3)
-        </button>
-        <button class="flex items-center gap-2 bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 px-4 py-2 rounded-lg text-sm font-bold">
+        </x-button>
+        <x-button variant="secondary" class="flex items-center gap-2">
             <span class="material-symbols-outlined text-lg">check</span>
             Clean (12)
-        </button>
-        <button class="flex items-center gap-2 bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 px-4 py-2 rounded-lg text-sm font-bold">
+        </x-button>
+        <x-button variant="secondary" class="flex items-center gap-2">
             <span class="material-symbols-outlined text-lg">build</span>
             Maintenance (2)
-        </button>
+        </x-button>
     </div>
-    <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-stone-200 dark:border-stone-700 overflow-hidden">
+    <x-card class="overflow-hidden">
         <table class="min-w-full divide-y divide-stone-100 dark:divide-stone-800">
             <thead class="bg-stone-50 dark:bg-stone-800/50">
                 <tr>
@@ -80,9 +80,9 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                        <x-button variant="icon">
                             <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </button>
+                        </x-button>
                     </td>
                 </tr>
                 <tr>
@@ -111,9 +111,9 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                        <x-button variant="icon">
                             <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </button>
+                        </x-button>
                     </td>
                 </tr>
                 <tr>
@@ -134,9 +134,9 @@
                         <span class="text-text-sub italic">Unassigned</span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                        <x-button variant="icon">
                             <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </button>
+                        </x-button>
                     </td>
                 </tr>
                 <tr>
@@ -154,14 +154,12 @@
                         <span class="font-bold text-red-500">! High</span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <button class="text-primary hover:bg-primary/10 px-3 py-1 rounded-full text-xs font-bold transition-colors">
-                            + Assign
-                        </button>
+                        <x-button variant="link">+ Assign</x-button>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                        <x-button variant="icon">
                             <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </button>
+                        </x-button>
                     </td>
                 </tr>
                 <tr>
@@ -190,28 +188,28 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right">
-                        <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                        <x-button variant="icon">
                             <span class="material-symbols-outlined text-xl">more_vert</span>
-                        </button>
+                        </x-button>
                     </td>
                 </tr>
             </tbody>
         </table>
-    </div>
+    </x-card>
     <div class="flex items-center justify-between">
         <div class="text-sm text-text-sub">
             Showing <span class="font-bold text-text-main dark:text-text-light">1</span> to <span class="font-bold text-text-main dark:text-text-light">5</span> of <span class="font-bold text-text-main dark:text-text-light">24</span> entries
         </div>
         <div class="flex items-center gap-2">
-            <button class="p-2 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 disabled:opacity-50" disabled>
+            <x-button variant="icon" disabled>
                 <span class="material-symbols-outlined text-sm">chevron_left</span>
-            </button>
-            <button class="size-8 rounded-lg bg-primary text-white text-sm font-bold">1</button>
-            <button class="size-8 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800">2</button>
-            <button class="size-8 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800">3</button>
-            <button class="p-2 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800">
+            </x-button>
+            <x-button variant="primary" class="w-8 h-8 p-0">1</x-button>
+            <x-button variant="secondary" class="w-8 h-8 p-0">2</x-button>
+            <x-button variant="secondary" class="w-8 h-8 p-0">3</x-button>
+            <x-button variant="icon">
                 <span class="material-symbols-outlined text-sm">chevron_right</span>
-            </button>
+            </x-button>
         </div>
     </div>
 </div>

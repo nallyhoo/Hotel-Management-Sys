@@ -77,4 +77,12 @@ class StaffController extends Controller
     {
         return view('staff.show', compact('user'));
     }
+
+    /**
+     * Display the staff shift roster.
+     */
+    public function roster()
+    {
+        return view('staff.roster');
+    }
 }

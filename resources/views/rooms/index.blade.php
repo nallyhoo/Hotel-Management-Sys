@@ -11,21 +11,21 @@
         </div>
         <div class="flex items-center gap-3">
             <div class="flex bg-surface-light dark:bg-surface-dark rounded-lg p-1 border border-stone-200 dark:border-stone-700 shadow-sm">
-                <button class="p-1.5 rounded bg-primary/10 text-primary">
+                <x-button variant="icon" class="bg-primary/10 text-primary">
                     <span class="material-symbols-outlined text-xl">grid_view</span>
-                </button>
-                <button class="p-1.5 rounded text-text-sub hover:text-text-main dark:hover:text-text-light">
+                </x-button>
+                <x-button variant="icon">
                     <span class="material-symbols-outlined text-xl">list</span>
-                </button>
+                </x-button>
             </div>
-            <button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/30">
+            <x-button>
                 <span class="material-symbols-outlined text-lg">add</span>
                 New Booking
-            </button>
+            </x-button>
         </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-primary/20 dark:border-primary/10 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        <x-card class="group p-4 relative overflow-hidden border-primary/20 dark:border-primary/10">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-primary"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -50,12 +50,12 @@
                     <span class="material-symbols-outlined text-text-sub text-lg" title="Wifi">wifi</span>
                     <span class="material-symbols-outlined text-text-sub text-lg" title="AC">ac_unit</span>
                 </div>
-                <button class="text-primary hover:bg-primary/5 p-1.5 rounded-full transition-colors">
+                <x-button variant="icon" class="text-primary">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-stone-200 dark:border-stone-700 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="group p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -73,15 +73,15 @@
                 <div class="flex gap-2">
                     <span class="material-symbols-outlined text-text-sub text-lg">wifi</span>
                 </div>
-                <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                <x-button variant="icon">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
             <div class="absolute inset-0 bg-white/90 dark:bg-slate-800/90 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button class="bg-primary text-white text-sm font-bold py-2 px-4 rounded shadow-lg hover:bg-primary/90">Check In</button>
+                <x-button>Check In</x-button>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-blue-200 dark:border-blue-900/30 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="p-4 relative overflow-hidden border-blue-200 dark:border-blue-900/30">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -107,8 +107,8 @@
                 </div>
                 <span class="text-xs font-bold text-blue-600 dark:text-blue-400">60%</span>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-rose-200 dark:border-rose-900/30 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="p-4 relative overflow-hidden border-rose-200 dark:border-rose-900/30">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-rose-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -132,12 +132,12 @@
                 <div class="flex gap-2">
                     <span class="text-xs text-rose-500 font-medium bg-rose-50 dark:bg-rose-900/20 px-2 py-0.5 rounded">Urgent</span>
                 </div>
-                <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                <x-button variant="icon">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-stone-200 dark:border-stone-700 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="group p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -156,15 +156,15 @@
                     <span class="material-symbols-outlined text-text-sub text-lg">wifi</span>
                     <span class="material-symbols-outlined text-text-sub text-lg">tv</span>
                 </div>
-                <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                <x-button variant="icon">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
             <div class="absolute inset-0 bg-white/90 dark:bg-slate-800/90 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button class="bg-primary text-white text-sm font-bold py-2 px-4 rounded shadow-lg hover:bg-primary/90">Check In</button>
+                <x-button>Check In</x-button>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-primary/20 dark:border-primary/10 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="p-4 relative overflow-hidden border-primary/20 dark:border-primary/10">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-primary"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -185,16 +185,16 @@
                 </div>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-stone-100 dark:border-stone-700">
-                <div class_="flex gap-2">
+                <div class="flex gap-2">
                     <span class="material-symbols-outlined text-text-sub text-lg">wifi</span>
                     <span class="material-symbols-outlined text-text-sub text-lg">hot_tub</span>
                 </div>
-                <button class="text-primary hover:bg-primary/5 p-1.5 rounded-full transition-colors">
+                <x-button variant="icon" class="text-primary">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-blue-200 dark:border-blue-900/30 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="p-4 relative overflow-hidden border-blue-200 dark:border-blue-900/30">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -220,8 +220,8 @@
                 </div>
                 <span class="text-xs font-bold text-blue-600 dark:text-blue-400">10%</span>
             </div>
-        </div>
-        <div class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-stone-200 dark:border-stone-700 shadow-sm hover:shadow-md transition-all p-4 relative overflow-hidden">
+        </x-card>
+        <x-card class="group p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
             <div class="flex justify-between items-start mb-3">
                 <div>
@@ -239,26 +239,26 @@
                 <div class="flex gap-2">
                     <span class="material-symbols-outlined text-text-sub text-lg">wifi</span>
                 </div>
-                <button class="text-text-sub hover:text-text-main dark:hover:text-text-light p-1.5 rounded-full transition-colors">
+                <x-button variant="icon">
                     <span class="material-symbols-outlined text-xl">more_vert</span>
-                </button>
+                </x-button>
             </div>
             <div class="absolute inset-0 bg-white/90 dark:bg-slate-800/90 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button class="bg-primary text-white text-sm font-bold py-2 px-4 rounded shadow-lg hover:bg-primary/90">Check In</button>
+                <x-button>Check In</x-button>
             </div>
-        </div>
+        </x-card>
     </div>
     <div class="flex items-center justify-between py-4 mt-auto border-t border-stone-200 dark:border-stone-800">
         <div class="text-sm text-text-sub">
             Showing <span class="font-bold text-text-main dark:text-text-light">1-8</span> of <span class="font-bold text-text-main dark:text-text-light">32</span> rooms
         </div>
         <div class="flex gap-2">
-            <button class="p-2 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800 disabled:opacity-50">
+            <x-button variant="icon" disabled>
                 <span class="material-symbols-outlined text-sm">arrow_back_ios</span>
-            </button>
-            <button class="p-2 rounded-lg border border-stone-200 dark:border-stone-700 text-text-sub hover:bg-stone-50 dark:hover:bg-stone-800">
+            </x-button>
+            <x-button variant="icon">
                 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
-            </button>
+            </x-button>
         </div>
     </div>
 </div>

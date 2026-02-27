@@ -18,6 +18,8 @@
                         "background-dark": "#221910",
                         "surface-light": "#ffffff",
                         "surface-dark": "#2d241b",
+                        "text-main": "#1a1a1a",
+                        "text-sub": "#8c8c8c",
                     },
                     fontFamily: {
                         "display": ["Manrope", "sans-serif"]
@@ -28,7 +30,7 @@
         }
     </script>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col text-slate-900 dark:text-slate-100">
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col text-text-main dark:text-text-light">
     <div class="flex flex-1 w-full h-screen overflow-hidden">
         <!-- Left Side - Image/Branding -->
         <div class="hidden lg:flex lg:w-1/2 relative bg-surface-dark overflow-hidden">
@@ -54,9 +56,9 @@
         </div>
         <!-- Right Side - Login Form -->
         <div class="flex-1 flex flex-col justify-center items-center p-6 lg:p-24 bg-background-light dark:bg-background-dark overflow-y-auto">
-            <div class="w-full max-w-[420px] mx-auto flex flex-col gap-8">
+            <x-card class="w-full max-w-[420px] mx-auto flex flex-col gap-8 p-8">
                 <!-- Mobile Header Logo (Only visible on small screens) -->
-                <div class="lg:hidden flex items-center gap-2 mb-4 text-slate-900 dark:text-white">
+                <div class="lg:hidden flex items-center gap-2 mb-4 text-text-main dark:text-text-light">
                     <div class="p-2 bg-primary rounded-lg text-white">
                         <span class="material-symbols-outlined" style="font-size: 24px;">apartment</span>
                     </div>
@@ -64,58 +66,40 @@
                 </div>
                 <!-- Header Text -->
                 <div class="flex flex-col gap-2">
-                    <h1 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Welcome back</h1>
-                    <p class="text-slate-500 dark:text-slate-400">Please enter your details to sign in.</p>
+                    <h1 class="text-3xl font-bold text-text-main dark:text-text-light tracking-tight">Welcome back</h1>
+                    <p class="text-text-sub">Please enter your details to sign in.</p>
                 </div>
                 <!-- Form -->
                 <form class="flex flex-col gap-5" method="POST" action="{{ route('login') }}">
                     @csrf
                     <!-- Username Field -->
-                    <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-200" for="username">
-                            Username or Staff ID
-                        </label>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
-                                <span class="material-symbols-outlined text-[20px]">person</span>
-                            </span>
-                            <input class="w-full h-12 pl-11 pr-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm font-medium" id="username" name="username" placeholder="Enter your username" type="text" required autofocus />
-                        </div>
-                    </div>
+                    <x-input type="text" name="username" placeholder="Enter your username" icon="person" required autofocus />
+
                     <!-- Password Field -->
-                    <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-200" for="password">
-                            Password
-                        </label>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">
-                                <span class="material-symbols-outlined text-[20px]">lock</span>
-                            </span>
-                            <input class="w-full h-12 pl-11 pr-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm font-medium" id="password" name="password" placeholder="••••••••" type="password" required />
-                        </div>
-                    </div>
+                    <x-input type="password" name="password" placeholder="••••••••" icon="lock" required />
+
                     <!-- Actions Row -->
                     <div class="flex items-center justify-between">
                         <label class="flex items-center gap-2 cursor-pointer group">
-                            <input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary/50 transition-colors" type="checkbox" name="remember" />
-                            <span class="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200 transition-colors">Remember me</span>
+                            <input class="w-4 h-4 rounded border-stone-300 text-primary focus:ring-primary/50 transition-colors" type="checkbox" name="remember" />
+                            <span class="text-sm font-medium text-text-sub group-hover:text-text-main dark:group-hover:text-text-light transition-colors">Remember me</span>
                         </label>
                         <a class="text-sm font-bold text-primary hover:text-primary/80 transition-colors" href="#">Forgot password?</a>
                     </div>
                     <!-- Submit Button -->
-                    <button class="h-12 w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 mt-2 group" type="submit">
+                    <x-button type="submit" class="mt-2">
                         <span>Sign in</span>
                         <span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
-                    </button>
+                    </x-button>
                 </form>
                 <!-- Footer / Sign Up Prompt -->
                 <div class="text-center mt-4">
-                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                    <p class="text-sm text-text-sub">
                         Don't have an account?
                         <a class="font-bold text-primary hover:text-primary/80 transition-colors" href="#">Contact Admin</a>
                     </p>
                 </div>
-            </div>
+            </x-card>
         </div>
     </div>
 </body>

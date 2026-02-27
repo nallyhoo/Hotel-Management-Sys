@@ -11,8 +11,7 @@
     </div>
     <!-- Metrics Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Card 1 -->
-        <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col gap-1 hover:shadow-md transition-shadow">
+        <x-card class="p-5 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-sm font-medium text-text-sub">Today's Check-ins</span>
                 <span class="p-2 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full material-symbols-outlined text-[20px]">login</span>
@@ -23,9 +22,8 @@
                     <span class="material-symbols-outlined text-[16px]">arrow_upward</span> 20%
                 </span>
             </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col gap-1 hover:shadow-md transition-shadow">
+        </x-card>
+        <x-card class="p-5 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-sm font-medium text-text-sub">Today's Check-outs</span>
                 <span class="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full material-symbols-outlined text-[20px]">logout</span>
@@ -36,9 +34,8 @@
                     <span class="material-symbols-outlined text-[16px]">arrow_upward</span> 5%
                 </span>
             </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col gap-1 hover:shadow-md transition-shadow">
+        </x-card>
+        <x-card class="p-5 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-sm font-medium text-text-sub">Total Occupancy</span>
                 <span class="p-2 bg-primary/10 text-primary rounded-full material-symbols-outlined text-[20px]">apartment</span>
@@ -49,9 +46,8 @@
                     <span class="material-symbols-outlined text-[16px]">arrow_downward</span> 2%
                 </span>
             </div>
-        </div>
-        <!-- Card 4 -->
-        <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col gap-1 hover:shadow-md transition-shadow">
+        </x-card>
+        <x-card class="p-5 hover:shadow-md transition-shadow">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-sm font-medium text-text-sub">Total Revenue</span>
                 <span class="p-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full material-symbols-outlined text-[20px]">payments</span>
@@ -62,12 +58,12 @@
                     <span class="material-symbols-outlined text-[16px]">arrow_upward</span> 15%
                 </span>
             </div>
-        </div>
+        </x-card>
     </div>
     <!-- Recent Activity & Status Section -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Activity Table -->
-        <div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col">
+        <x-card class="lg:col-span-2 flex flex-col">
             <div class="p-5 border-b border-stone-200 dark:border-stone-800 flex justify-between items-center">
                 <h3 class="font-bold text-lg text-text-main dark:text-text-light">Recent Activity</h3>
                 <a class="text-sm text-primary font-bold hover:underline" href="#">View All</a>
@@ -130,9 +126,9 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
         <!-- Room Status Summary -->
-        <div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm flex flex-col">
+        <x-card class="flex flex-col">
             <div class="p-5 border-b border-stone-200 dark:border-stone-800">
                 <h3 class="font-bold text-lg text-text-main dark:text-text-light">Room Status</h3>
             </div>
@@ -194,7 +190,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 </div>
 @endsection

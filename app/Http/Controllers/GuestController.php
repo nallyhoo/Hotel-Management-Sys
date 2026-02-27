@@ -13,4 +13,12 @@ class GuestController extends Controller
     {
         return view('guests.index');
     }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show()
+    {
+        return view('guests.show');
+    }
 }

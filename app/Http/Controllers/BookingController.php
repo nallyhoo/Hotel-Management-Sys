@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -11,36 +12,68 @@ class BookingController extends Controller
      */
     public function index()
     {
-        return view('bookings.index');
+        $bookings = Booking::latest()->paginate(10);
+        return view('bookings.index', compact('bookings'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('bookings.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validatedData = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:255',
+            'address' => 'required|string',
+            'check_in_date' => 'required|date',
+            'check_out_date' => 'required|date|after_or_equal:check_in_date',
+            'adults' => 'required|integer|min:1',
+            'children' => 'required|integer|min:0',
+            'room_type' => 'required|string',
+        ]);
+
+        // For now, we are hardcoding some values.
+        // Later, we will implement the logic to calculate the total cost and assign a room.
+        $validatedData['total_cost'] = 100.00;
+        $validatedData['room_id'] = 1;
+        $validatedData['user_id'] = auth()->id();
+
+        Booking::create($validatedData);
+
+        return redirect()->route('bookings.create')->with('success', 'Booking created successfully!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show($booking)
+    public function show(Booking $booking)
     {
-        // For now, we are not fetching real data, so we can just return the view.
-        // Later, we will use the $booking parameter to fetch the correct booking from the database.
-        return view('bookings.show');
+        return view('bookings.show', compact('booking'));
     }
 
     /**
      * Show the form for checking in a booking.
      */
-    public function checkin($booking)
+    public function checkin(Booking $booking)
     {
-        // For now, we are not fetching real data, so we can just return the view.
-        // Later, we will use the $booking parameter to fetch the correct booking from the database.
-        return view('bookings.checkin');
+        return view('bookings.checkin', compact('booking'));
     }
 
     /**
      * Show the form for checking out a booking.
      */
-    public function checkout($booking)
+    public function checkout(Booking $booking)
     {
-        // For now, we are not fetching real data, so we can just return the view.
-        // Later, we will use the $booking parameter to fetch the correct booking from the database.
-        return view('bookings.checkout');
+        return view('bookings.checkout', compact('booking'));
     }
 }

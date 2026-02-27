@@ -1,59 +1,120 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HotelAdmin - Hotel Management System
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://raw.githubusercontent.com/nallyhoo/Hotel-Management-Sys/main/screenshots/dashboard.png" alt="HotelAdmin Dashboard">
 </p>
 
-## About Laravel
+HotelAdmin is a modern, professional Hotel Management System dashboard built with the Laravel framework. It provides a centralized and intuitive interface for managing bookings, staff, and various other hotel operations.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+This project is packed with features to streamline hotel management:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+*   **🎛️ Dashboard**: A data-rich overview of hotel operations, including key metrics and recent activity.
+*   **🏨 Booking Management**:
+    *   List, search, filter, and paginate all bookings.
+    *   Create new bookings with a comprehensive multi-step form.
+    *   View detailed information for each booking.
+    *   A streamlined process for guest check-in and check-out.
+*   **👥 Guest Management**:
+    *   A complete guest directory with search and filtering capabilities.
+    *   Detailed guest profiles, including their booking history and notes.
+*   **👨‍💼 Staff Management**:
+    *   Employee directory with roles and contact information.
+    *   Onboard new employees with a guided multi-step form.
+    *   View detailed staff profiles, shift rosters, and manage payroll.
+*   **📦 Inventory & Asset Management**:
+    *   An inventory dashboard to monitor stock levels.
+    *   Create and manage Purchase Orders (POs).
+    *   Track vendors, linen, and all physical hotel assets.
+*   **🧹 Operations**:
+    *   Manage housekeeping schedules and room statuses.
+    *   Generate financial and operational reports.
+    *   Get an at-a-glance overview of all room statuses.
+*   **🎨 UI/UX**:
+    *   A modern, clean, and fully responsive design.
+    *   Reusable, component-based architecture (Cards, Buttons, Modals).
+    *   **Light and Dark mode** support.
 
-## Learning Laravel
+## 🚀 Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+*   **Backend**: PHP, Laravel
+*   **Frontend**: Blade, Tailwind CSS, Alpine.js
+*   **Database**: Eloquent ORM (compatible with MySQL, PostgreSQL, etc.)
+*   **Build Tool**: Vite
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ⚙️ Getting Started
 
-## Laravel Sponsors
+Follow these steps to get the project up and running on your local machine.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prerequisites
 
-### Premium Partners
+*   PHP >= 8.1
+*   Composer
+*   Node.js & npm
+*   A database server (e.g., MySQL, PostgreSQL)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Installation
 
-## Contributing
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/nallyhoo/Hotel-Management-Sys.git
+    cd Hotel-Management-Sys
+    ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2.  **Install dependencies:**
+    ```bash
+    composer install
+    npm install
+    ```
 
-## Code of Conduct
+3.  **Set up the environment:**
+    ```bash
+    # Create a copy of the example environment file
+    cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    # Generate a new application key
+    php artisan key:generate
+    ```
 
-## Security Vulnerabilities
+4.  **Configure your database:**
+    Open the `.env` file and update the `DB_*` variables with your database credentials.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5.  **Run database migrations and seeders:**
+    *Note: Seeders will populate the database with dummy data for demonstration.*
+    ```bash
+    php artisan migrate --seed
+    ```
 
-## License
+6.  **Start the development servers:**
+    You'll need to run two commands in separate terminal windows.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    ```bash
+    # Terminal 1: Start the PHP server
+    php artisan serve
+    ```
+
+    ```bash
+    # Terminal 2: Start the Vite server for frontend assets
+    npm run dev
+    ```
+
+7.  **Access the application:**
+    Open your browser and navigate to `http://127.0.0.1:8000`.
+
+## 📸 Screenshots
+
+Here are a few screenshots showcasing the application's interface.
+
+| Dashboard | Bookings |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/nallyhoo/Hotel-Management-Sys/main/screenshots/dashboard.png" alt="Dashboard View"> | <img src="https://raw.githubusercontent.com/nallyhoo/Hotel-Management-Sys/main/screenshots/bookings.png" alt="Bookings View"> |
+
+| New Booking | Check-in |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/nallyhoo/Hotel-Management-Sys/main/screenshots/new-booking.png" alt="New Booking Form"> | <img src="https://raw.githubusercontent.com/nallyhoo/Hotel-Management-Sys/main/screenshots/check-in.png" alt="Check-in Page"> |
+
+
+## 📄 License
+
+This project is open-source and licensed under the **MIT License**.

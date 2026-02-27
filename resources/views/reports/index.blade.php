@@ -10,74 +10,64 @@
             <p class="text-slate-500 dark:text-slate-400">Track revenue, ADR, and operational metrics.</p>
         </div>
         <div class="flex items-center gap-3">
-            <div class="relative">
-                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
-                <input class="h-10 w-64 rounded-lg border-slate-200 bg-background-light pl-10 text-sm focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-background-dark dark:text-white" placeholder="Search reports..." type="text">
-            </div>
-            <button class="flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+            <x-input type="text" placeholder="Search reports..." icon="search" class="w-64" />
+            <x-button variant="secondary">
                 <span class="material-symbols-outlined text-[18px]">download</span>
                 Export
-            </button>
-            <button class="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-bold text-white shadow-sm hover:bg-orange-600 transition-colors">
+            </x-button>
+            <x-button>
                 <span class="material-symbols-outlined text-[18px]">add</span>
                 New Report
-            </button>
+            </x-button>
         </div>
     </header>
 
     <!-- Filters Section -->
-    <section class="mb-8 grid grid-cols-1 gap-4 rounded-xl bg-background-light p-4 dark:bg-background-dark md:grid-cols-4">
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Date Range</label>
-            <div class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 shadow-sm dark:bg-[#2c241b]">
-                <span class="material-symbols-outlined text-slate-400">calendar_today</span>
-                <select class="w-full bg-transparent border-none p-0 text-sm font-medium focus:ring-0 dark:text-white">
+    <x-card class="mb-8 p-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Date Range</label>
+                <x-input type="select" icon="calendar_today">
                     <option>Last 30 Days</option>
                     <option>This Quarter</option>
                     <option>This Year</option>
                     <option>Custom Range</option>
-                </select>
+                </x-input>
             </div>
-        </div>
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Property</label>
-            <div class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 shadow-sm dark:bg-[#2c241b]">
-                <span class="material-symbols-outlined text-slate-400">apartment</span>
-                <select class="w-full bg-transparent border-none p-0 text-sm font-medium focus:ring-0 dark:text-white">
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Property</label>
+                <x-input type="select" icon="apartment">
                     <option>All Properties</option>
                     <option>Grand Hotel</option>
                     <option>Seaside Resort</option>
-                </select>
+                </x-input>
             </div>
-        </div>
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Compare To</label>
-            <div class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 shadow-sm dark:bg-[#2c241b]">
-                <span class="material-symbols-outlined text-slate-400">compare_arrows</span>
-                <select class="w-full bg-transparent border-none p-0 text-sm font-medium focus:ring-0 dark:text-white">
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Compare To</label>
+                <x-input type="select" icon="compare_arrows">
                     <option>Previous Period</option>
                     <option>Previous Year</option>
                     <option>Target</option>
-                </select>
+                </x-input>
+            </div>
+            <div class="flex flex-col gap-1 justify-end">
+                <div class="flex gap-2">
+                    <x-button variant="secondary" class="flex-1">
+                        <span class="material-symbols-outlined text-[18px] text-red-500">picture_as_pdf</span>
+                        PDF
+                    </x-button>
+                    <x-button variant="secondary" class="flex-1">
+                        <span class="material-symbols-outlined text-[18px] text-green-600">table_view</span>
+                        Excel
+                    </x-button>
+                </div>
             </div>
         </div>
-        <div class="flex flex-col gap-1 justify-end">
-            <div class="flex gap-2">
-                <button class="flex-1 flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#2c241b] dark:text-slate-300 dark:hover:bg-slate-800">
-                    <span class="material-symbols-outlined text-[18px] text-red-500">picture_as_pdf</span>
-                    PDF
-                </button>
-                <button class="flex-1 flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#2c241b] dark:text-slate-300 dark:hover:bg-slate-800">
-                    <span class="material-symbols-outlined text-[18px] text-green-600">table_view</span>
-                    Excel
-                </button>
-            </div>
-        </div>
-    </section>
+    </x-card>
 
     <!-- KPI Cards -->
     <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+        <x-card class="p-6">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">Total Revenue</h3>
                 <div class="rounded-full bg-primary/10 p-2 text-primary">
@@ -87,13 +77,13 @@
             <div class="flex items-end gap-3">
                 <span class="text-3xl font-bold text-slate-900 dark:text-white">$142,300</span>
                 <span class="mb-1 flex items-center text-sm font-medium text-green-600">
-<span class="material-symbols-outlined text-sm">trending_up</span>
-12.5%
-</span>
+                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                    12.5%
+                </span>
             </div>
             <p class="mt-2 text-xs text-slate-400">vs. previous 30 days</p>
-        </div>
-        <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+        </x-card>
+        <x-card class="p-6">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">ADR (Avg Daily Rate)</h3>
                 <div class="rounded-full bg-primary/10 p-2 text-primary">
@@ -103,13 +93,13 @@
             <div class="flex items-end gap-3">
                 <span class="text-3xl font-bold text-slate-900 dark:text-white">$215.50</span>
                 <span class="mb-1 flex items-center text-sm font-medium text-green-600">
-<span class="material-symbols-outlined text-sm">trending_up</span>
-4.2%
-</span>
+                    <span class="material-symbols-outlined text-sm">trending_up</span>
+                    4.2%
+                </span>
             </div>
             <p class="mt-2 text-xs text-slate-400">vs. previous 30 days</p>
-        </div>
-        <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+        </x-card>
+        <x-card class="p-6">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400">RevPAR</h3>
                 <div class="rounded-full bg-primary/10 p-2 text-primary">
@@ -119,23 +109,23 @@
             <div class="flex items-end gap-3">
                 <span class="text-3xl font-bold text-slate-900 dark:text-white">$178.20</span>
                 <span class="mb-1 flex items-center text-sm font-medium text-red-500">
-<span class="material-symbols-outlined text-sm">trending_down</span>
-1.8%
-</span>
+                    <span class="material-symbols-outlined text-sm">trending_down</span>
+                    1.8%
+                </span>
             </div>
             <p class="mt-2 text-xs text-slate-400">vs. previous 30 days</p>
-        </div>
+        </x-card>
     </div>
 
     <!-- Charts Section -->
     <div class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <!-- Revenue Chart -->
-        <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+        <x-card class="p-6">
             <div class="mb-6 flex items-center justify-between">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Revenue Analysis</h3>
-                <button class="text-slate-400 hover:text-primary">
+                <x-button variant="icon">
                     <span class="material-symbols-outlined">more_horiz</span>
-                </button>
+                </x-button>
             </div>
             <!-- Mock Chart Visualization -->
             <div class="flex h-64 w-full items-end gap-4">
@@ -170,10 +160,10 @@
                     <span class="text-center text-xs text-slate-400">Jul</span>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Occupancy Trend -->
-        <div class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-background-dark">
+        <x-card class="p-6">
             <div class="mb-6 flex items-center justify-between">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Occupancy &amp; ADR Trends</h3>
                 <div class="flex items-center gap-3">
@@ -220,14 +210,14 @@
                     <span>Week 4</span>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Detailed Table -->
-    <div class="rounded-xl border border-slate-100 bg-white shadow-sm dark:border-slate-800 dark:bg-background-dark">
+    <x-card class="overflow-hidden">
         <div class="flex items-center justify-between border-b border-slate-100 p-6 dark:border-slate-800">
             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Monthly Breakdown</h3>
-            <button class="text-sm font-semibold text-primary hover:underline">View Full Report</button>
+            <x-button variant="link">View Full Report</x-button>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left">
@@ -249,9 +239,9 @@
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$220</td>
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$193.60</td>
                     <td class="px-6 py-4 text-center">
-<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
-On Target
-</span>
+                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
+                        On Target
+                        </span>
                     </td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
@@ -261,9 +251,9 @@ On Target
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$210</td>
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$172.20</td>
                     <td class="px-6 py-4 text-center">
-<span class="inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
-Review
-</span>
+                        <span class="inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                        Review
+                        </span>
                     </td>
                 </tr>
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
@@ -273,13 +263,13 @@ Review
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$195</td>
                     <td class="px-6 py-4 text-right text-slate-500 dark:text-slate-400">$146.25</td>
                     <td class="px-6 py-4 text-center">
-<span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
-On Target
-</span>
+                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
+                        On Target
+                        </span>
                     </td>
                 </tr>
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 @endsection
