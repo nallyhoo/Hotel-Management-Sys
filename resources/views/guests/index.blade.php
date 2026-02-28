@@ -18,10 +18,10 @@
             <h1 class="text-3xl font-bold text-text-main dark:text-text-light">Guest Directory</h1>
             <p class="text-text-sub">Manage guest profiles, history, and loyalty preferences.</p>
         </div>
-        <x-button class="shadow-lg shadow-primary/20">
+        <a href="{{ route('guests.create') }}" class="inline-flex items-center justify-center px-5 py-3 text-sm font-bold text-white transition-all duration-200 bg-primary rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 shadow-lg shadow-primary/20">
             <span class="material-symbols-outlined text-xl">person_add</span>
             Add Guest
-        </x-button>
+        </a>
     </div>
     <div class="flex flex-wrap items-center gap-4">
         <div class="relative flex-1 max-w-lg">
@@ -51,79 +51,52 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
-                    <tr x-show="matches('Alice Johnson', 'Gold')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-all">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-4">
-                                <div class="size-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-black uppercase text-xs shadow-sm">AJ</div>
-                                <a href="{{ route('guests.show', 1) }}" class="group/guest">
-                                    <div class="text-sm font-bold text-text-main dark:text-text-light group-hover:text-primary transition-colors">Alice Johnson</div>
-                                    <div class="text-[10px] font-black text-green-600 bg-green-50 dark:bg-green-950/30 px-2 py-0.5 rounded-full inline-block mt-0.5 uppercase tracking-tighter">Checked In</div>
+                    @forelse ($guests as $guest)
+                        <tr x-show="matches('{{ $guest->full_name }}', '{{ $guest->loyalty_member ? 'Gold' : '' }}')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-all">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-black uppercase text-xs shadow-sm">{{ substr($guest->full_name, 0, 2) }}</div>
+                                    <a href="{{ route('guests.show', $guest) }}" class="group/guest">
+                                        <div class="text-sm font-bold text-text-main dark:text-text-light group-hover:text-primary transition-colors">{{ $guest->full_name }}</div>
+                                    </a>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-[13px] font-bold text-text-main dark:text-text-light">{{ $guest->email }}</div>
+                                <div class="text-[10px] text-text-sub font-black uppercase tracking-widest">{{ $guest->phone_number }}</div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="text-sm font-black text-text-main dark:text-text-light bg-stone-100 dark:bg-stone-800 px-2 py-1 rounded-lg">{{ $guest->bookings->count() }}</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                @if ($guest->loyalty_member)
+                                <div class="flex flex-col gap-1.5">
+                                    <span class="text-[10px] font-black text-primary uppercase tracking-[0.1em]">Gold Member</span>
+                                    <div class="w-24 bg-stone-100 dark:bg-stone-800 rounded-full h-1.5 overflow-hidden">
+                                        <div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                @else
+                                 <span class="text-xs text-text-sub">Not a member</span>
+                                @endif
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <a href="{{ route('guests.edit', $guest) }}" class="px-4 py-2 rounded-lg border border-primary/30 text-slate-700 dark:text-slate-200 font-semibold hover:bg-primary/5 transition-colors">
+                                    Edit
                                 </a>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="text-[13px] font-bold text-text-main dark:text-text-light">alice.j@example.com</div>
-                            <div class="text-[10px] text-text-sub font-black uppercase tracking-widest">+1 (555) 012-3456</div>
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            <span class="text-sm font-black text-text-main dark:text-text-light bg-stone-100 dark:bg-stone-800 px-2 py-1 rounded-lg">12</span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="flex flex-col gap-1.5">
-                                <span class="text-[10px] font-black text-primary uppercase tracking-[0.1em]">Gold Member</span>
-                                <div class="w-24 bg-stone-100 dark:bg-stone-800 rounded-full h-1.5 overflow-hidden">
-                                    <div class="bg-primary h-full rounded-full" style="width: 75%"></div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="size-9 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-text-sub transition-all"><span class="material-symbols-outlined">more_horiz</span></button>
-                        </td>
-                    </tr>
-                    <tr x-show="matches('Carol White', 'Platinum')" x-transition.opacity class="hover:bg-stone-50/50 dark:hover:bg-stone-800/20 transition-all">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-4">
-                                <div class="size-11 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 font-black uppercase text-xs shadow-sm">CW</div>
-                                <div>
-                                    <div class="text-sm font-bold text-text-main dark:text-text-light">Carol White</div>
-                                    <div class="text-[10px] font-black text-text-sub uppercase tracking-tighter">Platinum Elite</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="text-[13px] font-bold text-text-main dark:text-text-light">carol.w@domain.com</div>
-                            <div class="text-[10px] text-text-sub font-black uppercase tracking-widest">+1 (555) 456-7890</div>
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            <span class="text-sm font-black text-text-main dark:text-text-light bg-stone-100 dark:bg-stone-800 px-2 py-1 rounded-lg">25</span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="flex flex-col gap-1.5">
-                                <span class="text-[10px] font-black text-purple-600 dark:text-purple-400 uppercase tracking-[0.1em]">Platinum</span>
-                                <div class="w-24 bg-stone-100 dark:bg-stone-800 rounded-full h-1.5 overflow-hidden">
-                                    <div class="bg-purple-600 h-full rounded-full" style="width: 90%"></div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="size-9 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-text-sub transition-all"><span class="material-symbols-outlined">more_horiz</span></button>
-                        </td>
-                    </tr>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-12 text-text-sub">No guests found.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
-</div>
-<div class="bg-surface-light dark:bg-surface-dark px-6 py-3 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between">
-    <span class="text-sm text-text-sub">Showing 1 to 5 of 124 results</span>
-    <div class="flex gap-2">
-        <x-button variant="secondary" disabled>Previous</x-button>
-        <x-button variant="primary">1</x-button>
-        <x-button variant="secondary">2</x-button>
-        <x-button variant="secondary">3</x-button>
-        <span class="px-2 py-1 text-text-sub">...</span>
-        <x-button variant="secondary">Next</x-button>
-    </div>
-</div>
-</x-card>
+        <div class="bg-surface-light dark:bg-surface-dark px-6 py-3 border-t border-stone-100 dark:border-stone-800">
+            {{ $guests->links() }}
+        </div>
+    </x-card>
 </div>
 @endsection

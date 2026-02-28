@@ -30,6 +30,7 @@ Route::controller(BookingController::class)->group(function () {
     Route::get('/bookings/create', 'create')->name('bookings.create');
     Route::post('/bookings', 'store')->name('bookings.store');
     Route::get('/bookings/{booking}', 'show')->name('bookings.show');
+    Route::get('/bookings/{booking}/confirmation', 'confirmation')->name('bookings.confirmation');
     Route::get('/bookings/{booking}/check-in', 'checkin')->name('bookings.checkin');
     Route::get('/bookings/{booking}/checkout', 'checkout')->name('bookings.checkout');
 });
@@ -40,11 +41,16 @@ Route::controller(RoomController::class)->group(function () {
 
 Route::controller(GuestController::class)->group(function () {
     Route::get('/guests', 'index')->name('guests.index');
+    Route::get('/guests/create', 'create')->name('guests.create');
+    Route::post('/guests', 'store')->name('guests.store');
     Route::get('/guests/{guest}', 'show')->name('guests.show');
+    Route::get('/guests/{guest}/edit', 'edit')->name('guests.edit');
+    Route::put('/guests/{guest}', 'update')->name('guests.update');
 });
 
 Route::controller(HousekeepingController::class)->group(function () {
     Route::get('/housekeeping', 'index')->name('housekeeping.index');
+    Route::get('/housekeeping/assign-staff', 'assignStaff')->name('housekeeping.assign-staff');
 });
 
 Route::controller(ReportController::class)->group(function () {

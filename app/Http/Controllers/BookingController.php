@@ -47,10 +47,11 @@ class BookingController extends Controller
         $validatedData['total_cost'] = 100.00;
         $validatedData['room_id'] = 1;
         $validatedData['user_id'] = auth()->id();
+        $validatedData['status'] = 'confirmed'; // Set default status
 
-        Booking::create($validatedData);
+        $booking = Booking::create($validatedData);
 
-        return redirect()->route('bookings.create')->with('success', 'Booking created successfully!');
+        return redirect()->route('bookings.confirmation', $booking);
     }
 
     /**
@@ -59,6 +60,14 @@ class BookingController extends Controller
     public function show(Booking $booking)
     {
         return view('bookings.show', compact('booking'));
+    }
+
+    /**
+     * Display a booking confirmation.
+     */
+    public function confirmation(Booking $booking)
+    {
+        return view('bookings.confirmation', compact('booking'));
     }
 
     /**

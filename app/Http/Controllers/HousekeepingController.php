@@ -13,4 +13,12 @@ class HousekeepingController extends Controller
     {
         return view('housekeeping.index');
     }
+
+    /**
+     * Display the assign staff screen.
+     */
+    public function assignStaff()
+    {
+        return view('housekeeping.assign-staff');
+    }
 }
